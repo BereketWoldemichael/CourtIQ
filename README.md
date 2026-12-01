@@ -10,6 +10,7 @@ Basketball analytics for the NBA and NCAA men's college basketball. Check scores
 - **Team pages**: record, standing and full roster.
 - **Player pages**: season averages, shooting splits, and this season compared with career numbers.
 - **Head-to-head comparison**: search any two players and see who leads each category, with turnovers counted as lower-is-better.
+- **3D player models**: every player gets an interactive 3D model (Three.js) drawn to their real height, in their team's colors and jersey number, with their ESPN photo as the face. Drag to spin, scroll to zoom. On the compare page both players stand side by side to scale.
 
 ## How it works
 
@@ -26,7 +27,7 @@ The browser only talks to the CourtIQ server. The server caches responses so rep
 | Folder | Stack |
 |---|---|
 | `server/` | Node.js, Express 5, Jest, Supertest |
-| `client/` | React 18, React Router, Vite |
+| `client/` | React 18, React Router, Vite, Three.js |
 
 ## Run it
 

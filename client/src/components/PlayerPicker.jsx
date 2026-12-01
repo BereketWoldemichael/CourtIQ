@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { Logo } from './ui.jsx';
 
 // Search box that finds players by name and calls onPick(player)
-export default function PlayerPicker({ league, onPick, placeholder = 'Search a player' }) {
+export default function PlayerPicker({ league, onPick, exclude, placeholder = 'Search a player' }) {
   const [q, setQ] = useState('');
   const [results, setResults] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -13,12 +13,12 @@ export default function PlayerPicker({ league, onPick, placeholder = 'Search a p
     setBusy(true);
     const t = setTimeout(() => {
       api(`/${league}/players/search?q=${encodeURIComponent(q.trim())}`)
-        .then((r) => setResults(r.players))
+        .then((r) => setResults(r.players.filter((p) => p.id !== exclude)))
         .catch(() => setResults([]))
         .finally(() => setBusy(false));
     }, 250);
     return () => clearTimeout(t);
-  }, [q, league]);
+  }, [q, league, exclude]);
 
   return (
     <div className="picker">

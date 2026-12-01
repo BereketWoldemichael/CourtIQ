@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { fmt, useApi } from '../api.js';
 import { ErrorBox, Headshot, Loading, Logo } from '../components/ui.jsx';
+import { lazy, Suspense } from 'react';
+const Player3D = lazy(() => import('../components/Player3D.jsx'));
 
 const MAIN = ['pts', 'reb', 'ast', 'stl', 'blk'];
 const SHOOT = ['fgPct', 'threePct', 'ftPct'];
@@ -27,6 +29,11 @@ export default function Player({ league }) {
           </div>
           <Link className="btn" to={`/${league}/compare?a=${p.id}`}>Compare with another player</Link>
         </div>
+      </section>
+
+      <section className="card">
+        <h2>3D model</h2>
+        <Suspense fallback={<div className="p3d" />}><Player3D players={[{ id: p.id, name: p.name, height: p.height, headshot: p.headshot, jersey: p.jersey, color: p.team?.color, altColor: p.team?.altColor }]} /></Suspense>
       </section>
 
       {!s ? (

@@ -2,6 +2,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { fmt, useApi } from '../api.js';
 import PlayerPicker from '../components/PlayerPicker.jsx';
 import { ErrorBox, Headshot, Loading } from '../components/ui.jsx';
+import { lazy, Suspense } from 'react';
+const Player3D = lazy(() => import('../components/Player3D.jsx'));
 
 function Side({ p, league, onClear }) {
   return (
@@ -30,7 +32,7 @@ export default function Compare({ league }) {
   const slot = (key, player) => (
     player ? <Side p={player} league={league} onClear={() => set(key, null)} /> : (
       <div className="cside empty">
-        <PlayerPicker league={league} onPick={(p) => set(key, p.id)} placeholder={`Pick player ${key.toUpperCase()}`} />
+        <PlayerPicker league={league} exclude={key === 'a' ? b : a} onPick={(p) => set(key, p.id)} placeholder={`Pick player ${key.toUpperCase()}`} />
       </div>
     )
   );
@@ -50,6 +52,12 @@ export default function Compare({ league }) {
         {slot('b', pb)}
       </div>
       {both && cmp.loading && <Loading />}
+      {cmp.data && (
+        <section className="card">
+          <h2>Side by side, to scale</h2>
+          <Suspense fallback={<div className="p3d" />}><Player3D players={[cmp.data.a, cmp.data.b].map((p) => ({ id: p.id, name: p.name, height: p.height, headshot: p.headshot, jersey: p.jersey, color: p.team?.color, altColor: p.team?.altColor }))} /></Suspense>
+        </section>
+      )}
       {cmp.data && (
         <section className="card">
           <div className="edges">
